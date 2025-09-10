@@ -1,0 +1,46 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model IEnumerable<contract_monthly_claim_system1.Models.ClaimModel>
+@{
+    ViewData["Title"] = "Claims";
+    var userId = ViewBag.CurrentUserId as int?;
+}
+<h2>Claims @if(userId != null){
+<small>for user @userId</small>
+}
+</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create" asp-route-userId="@userId">Create New Claim</a>
+</p>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead><tr><th>Month</th><th>Year</th><th>Status</th><th>Total</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Month</td>
+                    <td>@c.Year</td>
+                    <td>@c.Status</td>
+                    <td>@c.TotalAmount.ToString("C")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@c.Id">Details</a> |
+                        <a asp-action="Edit" asp-route-id="@c.Id">Edit</a> |
+                        <form asp-action="Submit" asp-route-id="@c.Id" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-link">Submit</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No claims found.</p>
+}

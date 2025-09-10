@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<h1 class="display-4">Contract Monthly Claim System</h1>
+<p class="lead">Prototype — lecturer claims with coordinator & manager approvals.</p>
+
+<p>
+    <a class="btn btn-primary" asp-controller="User" asp-action="Index">Manage Users</a>
+    <a class="btn btn-secondary" asp-controller="Claim" asp-action="Index">View Claims</a>
+</p>
+
+<hr />
+
+<p><strong>Quick test:</strong> Use <a asp-controller="User" asp-action="Index">Users</a> to pick a lecturer's Id; then go to <a asp-controller="Claim" asp-action="Index">Claims</a> and pass ?userId=1 to see claims for user 1.</p>
